@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalAcknowledgeBtn = document.getElementById('modalAcknowledgeBtn');
 
   // Contact & Toast
+  const copyEmailBtn = document.getElementById('copyEmailBtn');
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
   const contactForm = document.getElementById('contactForm');
   const formStatusEl = document.getElementById('formStatus');
@@ -490,7 +491,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  /* ==================== 11. COPY PHONE NUMBER BUTTON ==================== */
+  /* ==================== 11. COPY EMAIL & PHONE NUMBER BUTTONS ==================== */
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = 'mdtanveer.tajuddin123@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast('Email copied: mdtanveer.tajuddin123@gmail.com', 'success');
+      } catch {
+        showToast('Email: mdtanveer.tajuddin123@gmail.com', 'info');
+      }
+    });
+  }
+
   if (copyPhoneBtn) {
     copyPhoneBtn.addEventListener('click', async () => {
       const phoneNumber = '+91 7795398835';

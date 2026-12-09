@@ -1580,6 +1580,13 @@ ol {
   color: var(--text-muted);
 }
 
+.footer-contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
 .footer-phone:hover {
   color: var(--cyan-bright);
 }
