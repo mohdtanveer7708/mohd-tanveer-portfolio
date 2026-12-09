@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Mohd Tanveer — AI & Data Science Engineer and Aspiring Full Stack Developer from Government Engineering College Bidar."
+  />
+  <meta name="author" content="Mohd Tanveer" />
+  <meta name="theme-color" content="#07090b" />
+  <title>Mohd Tanveer | AI &amp; Data Science Engineer</title>
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Accessibility Skip Link -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Sticky Responsive Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-logo" aria-label="Mohd Tanveer Home">
+        <span class="brand-mark" aria-hidden="true">MT</span>
+        <span class="brand-text">Mohd <span class="accent-emerald">Tanveer</span></span>
+      </a>
+
+      <!-- Desktop Horizontal Navigation -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="#home" class="nav-link active" data-section="home" aria-current="page">Home</a></li>
+          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+          <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
+          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#contact" class="btn btn-sm btn-primary header-cta">Let's Connect</a>
+        <button
+          type="button"
+          class="hamburger-btn"
+          id="navToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Open navigation menu"
+        >
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+          <span class="hamburger-line" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Overlay & Sliding Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+  <aside
+    class="mobile-drawer"
+    id="mobileDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Mobile Navigation"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <a href="#home" class="brand-logo drawer-brand" tabindex="-1">
+        <span class="brand-mark" aria-hidden="true">MT</span>
+        <span class="brand-text">Mohd <span class="accent-emerald">Tanveer</span></span>
+      </a>
+      <button
+        type="button"
+        class="drawer-close-btn"
+        id="drawerClose"
+        aria-label="Close navigation menu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Mobile Primary Navigation">
+      <ul class="drawer-nav-list">
+        <li><a href="#home" class="drawer-link active" data-section="home"><span>01.</span> Home</a></li>
+        <li><a href="#about" class="drawer-link" data-section="about"><span>02.</span> About</a></li>
+        <li><a href="#skills" class="drawer-link" data-section="skills"><span>03.</span> Skills</a></li>
+        <li><a href="#projects" class="drawer-link" data-section="projects"><span>04.</span> Projects</a></li>
+        <li><a href="#education" class="drawer-link" data-section="education"><span>05.</span> Education</a></li>
+        <li><a href="#contact" class="drawer-link" data-section="contact"><span>06.</span> Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="drawer-footer">
+      <a href="#contact" class="btn btn-primary btn-full drawer-cta">Let's Connect</a>
+      <div class="drawer-socials">
+        <a
+          href="https://github.com/mohdtanveer7708"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-icon-link"
+          aria-label="Mohd Tanveer on GitHub"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/mohdtanveer7795"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-icon-link"
+          aria-label="Mohd Tanveer on LinkedIn"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+        </a>
+        <a
+          href="tel:+917795398835"
+          class="social-icon-link"
+          aria-label="Call Mohd Tanveer at +91 7795398835"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main-content">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="home" class="hero-section section-observer" aria-labelledby="heroHeading">
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="grid-mesh"></div>
+        <div class="glow-orb glow-orb-emerald"></div>
+        <div class="glow-orb glow-orb-cyan"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open to Internships &amp; Fresher Roles</span>
+          </div>
+
+          <h1 id="heroHeading" class="hero-heading">
+            Hi, I'm <span class="gradient-text">Mohd Tanveer.</span>
+          </h1>
+
+          <p class="hero-title">AI &amp; Data Science Engineer</p>
+
+          <div class="typing-line" aria-label="Role focus">
+            <span class="typing-prefix">&gt;_</span>
+            <span id="typingText" class="typing-text">Aspiring Full Stack Developer</span>
+            <span class="typing-cursor" aria-hidden="true"></span>
+          </div>
+
+          <p class="hero-intro">
+            I am passionate about building modern web applications, exploring artificial intelligence
+            and creating innovative technology solutions.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="btn btn-primary magnetic-btn">
+              <span>Explore My Projects</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="assets/resume/Mohd-Tanveer-Resume.pdf"
+              download="Mohd-Tanveer-Resume.pdf"
+              id="downloadResumeBtn"
+              class="btn btn-secondary magnetic-btn"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+              </svg>
+              <span>Download Resume</span>
+            </a>
+
+            <a href="#contact" class="btn btn-outline magnetic-btn">
+              <span>Contact Me</span>
+            </a>
+          </div>
+
+          <div class="hero-socials">
+            <span class="socials-label">Connect:</span>
+            <a
+              href="https://github.com/mohdtanveer7708"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+              aria-label="GitHub profile of Mohd Tanveer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/mohdtanveer7795"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+              aria-label="LinkedIn profile of Mohd Tanveer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" data-reveal-delay="120">
+          <div class="avatar-stage">
+            <div class="avatar-ring avatar-ring-outer" aria-hidden="true"></div>
+            <div class="avatar-ring avatar-ring-inner" aria-hidden="true"></div>
+            <div class="avatar-card glass-card">
+              <img
+                src="assets/images/profile-avatar.jpg"
+                alt="Portrait of Mohd Tanveer, AI and Data Science Engineer"
+                class="avatar-img"
+                width="420"
+                height="420"
+              />
+              <div class="avatar-caption">
+                <span class="caption-badge">Mohd Tanveer</span>
+                <span class="caption-role">AI &amp; Data Science • Full Stack</span>
+              </div>
+            </div>
+
+            <!-- Floating Decorative Badges -->
+            <div class="float-badge float-badge-top glass-card" aria-hidden="true">
+              <span class="badge-dot emerald"></span>
+              <span>AI &amp; DS</span>
+            </div>
+            <div class="float-badge float-badge-bottom glass-card" aria-hidden="true">
+              <span class="badge-dot cyan"></span>
+              <span>B.E. • CGPA 7.52</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABOUT ME SECTION ==================== -->
+    <section id="about" class="section charcoal-section section-observer" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="aboutHeading" class="section-title">About <span class="gradient-text">Me</span></h2>
+          <p class="section-subtitle">
+            Engineering foundations in Artificial Intelligence, Data Science, and modern web development.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <article class="about-story glass-card reveal">
+            <div class="card-glow-line" aria-hidden="true"></div>
+            <div class="about-card-header">
+              <span class="terminal-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+              <span class="terminal-label">profile.bio</span>
+            </div>
+            <div class="about-copy">
+              <p>
+                I'm Mohd Tanveer, a Bachelor of Engineering graduate in Artificial Intelligence and Data
+                Science from Government Engineering College Bidar, with a CGPA of 7.52.
+              </p>
+              <p>
+                I am passionate about software development, artificial intelligence, computer vision and
+                modern web technologies.
+              </p>
+              <p>
+                I enjoy learning new technologies, developing practical projects and solving real-world
+                problems.
+              </p>
+              <p>
+                My goal is to grow as a software developer and build meaningful digital products.
+              </p>
+            </div>
+          </article>
+
+          <div class="about-side-stack">
+            <div class="glass-card info-panel reveal" data-reveal-delay="100">
+              <div class="info-panel-head">
+                <span class="info-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12v5c3 3 9 3 12 0v-5" />
+                  </svg>
+                </span>
+                <h3>Education Summary</h3>
+              </div>
+              <dl class="summary-list">
+                <div class="summary-item">
+                  <dt>Degree</dt>
+                  <dd>Bachelor of Engineering (B.E.)</dd>
+                </div>
+                <div class="summary-item">
+                  <dt>Specialization</dt>
+                  <dd>Artificial Intelligence &amp; Data Science</dd>
+                </div>
+                <div class="summary-item">
+                  <dt>College</dt>
+                  <dd>Government Engineering College Bidar</dd>
+                </div>
+                <div class="summary-item">
+                  <dt>Academic CGPA</dt>
+                  <dd class="cgpa-highlight">7.52</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="glass-card info-panel reveal" data-reveal-delay="180">
+              <div class="info-panel-head">
+                <span class="info-icon cyan" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
+                  </svg>
+                </span>
+                <h3>Career Interests</h3>
+              </div>
+              <ul class="interest-tags">
+                <li>Full Stack Development</li>
+                <li>Artificial Intelligence</li>
+                <li>Computer Vision</li>
+                <li>Machine Learning</li>
+                <li>Software Engineering</li>
+                <li>Data Science</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS SECTION ==================== -->
+    <section id="skills" class="section section-observer" aria-labelledby="skillsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="skillsHeading" class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+          <p class="section-subtitle">
+            Core technologies, developer tools, and AI domains I work with and continue exploring.
+          </p>
+        </div>
+
+        <!-- Interactive Category Filter -->
+        <div class="skills-filter reveal" role="tablist" aria-label="Filter technical skills by category">
+          <button type="button" class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+            All
+          </button>
+          <button type="button" class="filter-tab" data-filter="frontend" role="tab" aria-selected="false">
+            Frontend
+          </button>
+          <button type="button" class="filter-tab" data-filter="core" role="tab" aria-selected="false">
+            Programming &amp; DB
+          </button>
+          <button type="button" class="filter-tab" data-filter="tools" role="tab" aria-selected="false">
+            Developer Tools
+          </button>
+          <button type="button" class="filter-tab" data-filter="interests" role="tab" aria-selected="false">
+            Technology Interests
+          </button>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Frontend -->
+          <article class="skill-card glass-card reveal" data-category="frontend">
+            <div class="skill-icon emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 3l1.6 16.2L12 21l6.4-1.8L20 3H4z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 8h8l-.4 4H8.5l.3 3 3.2.9 3.2-.9.2-2" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Frontend</span>
+              <h3>HTML5</h3>
+              <p>Semantic markup, accessible document structure, and modern web standards.</p>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal" data-category="frontend">
+            <div class="skill-icon cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path stroke-linecap="round" d="M7 9h10M7 13h6M7 17h4" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Frontend</span>
+              <h3>CSS3</h3>
+              <p>Responsive Flexbox/Grid layouts, custom properties, and smooth animations.</p>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal" data-category="frontend">
+            <div class="skill-icon emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 7l-2 10" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Frontend</span>
+              <h3>JavaScript</h3>
+              <p>DOM manipulation, event handling, interactive UI logic, and client validation.</p>
+            </div>
+          </article>
+
+          <!-- Programming -->
+          <article class="skill-card glass-card reveal" data-category="core">
+            <div class="skill-icon cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6a3 3 0 0 1 3 3v4H9a3 3 0 0 0-3 3v2H5a2 2 0 0 1-2-2V9a3 3 0 0 1 3-3h3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 21H9a3 3 0 0 1-3-3v-4h9a3 3 0 0 0 3-3V9h1a2 2 0 0 1 2 2v4a3 3 0 0 1-3 3h-3z" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Programming</span>
+              <h3>Python</h3>
+              <p>Core scripting, problem solving, and building AI &amp; computer vision projects.</p>
+            </div>
+          </article>
+
+          <!-- Database -->
+          <article class="skill-card glass-card reveal" data-category="core">
+            <div class="skill-icon emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="8" ry="3" />
+                <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Database</span>
+              <h3>SQL</h3>
+              <p>Relational schema querying, filtering, joins, and structured data management.</p>
+            </div>
+          </article>
+
+          <!-- Developer Tools -->
+          <article class="skill-card glass-card reveal" data-category="tools">
+            <div class="skill-icon cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="6" cy="6" r="2.5" />
+                <circle cx="18" cy="6" r="2.5" />
+                <circle cx="6" cy="18" r="2.5" />
+                <path d="M6 8.5V15.5M18 8.5c0 4.5-6 4-12 7" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Developer Tools</span>
+              <h3>Git</h3>
+              <p>Version control, branching workflows, and tracking clean source history.</p>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal" data-category="tools">
+            <div class="skill-icon emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Developer Tools</span>
+              <h3>GitHub</h3>
+              <p>Repository hosting, project documentation, and collaborative code management.</p>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal" data-category="tools">
+            <div class="skill-icon cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 3l5 2.5v13L16 21l-9-8.5L3 16l-1-1 5-3-5-3 1-1 4 3.5L16 3z" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Developer Tools</span>
+              <h3>VS Code</h3>
+              <p>Primary development environment for Python, web engineering, and debugging.</p>
+            </div>
+          </article>
+
+          <!-- Technology Interests -->
+          <article class="skill-card glass-card reveal" data-category="interests">
+            <div class="skill-icon emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3v1a4 4 0 0 1-8 0v-1a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z" />
+                <path d="M9 10h.01M15 10h.01M9.5 14a3.5 3.5 0 0 0 5 0" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Technology Interest</span>
+              <h3>Artificial Intelligence</h3>
+              <p>Exploring intelligent systems that assist decision-making and automation.</p>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal" data-category="interests">
+            <div class="skill-icon cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="5" cy="12" r="2" />
+                <circle cx="12" cy="6" r="2" />
+                <circle cx="12" cy="18" r="2" />
+                <circle cx="19" cy="12" r="2" />
+                <path d="M7 11l3.5-3.5M7 13l3.5 3.5M13.5 7.5L17 11M13.5 16.5L17 13" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Technology Interest</span>
+              <h3>Machine Learning</h3>
+              <p>Pattern recognition, model workflows, and data-driven experimentation.</p>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal" data-category="interests">
+            <div class="skill-icon emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="4" width="6" height="6" rx="1.5" />
+                <rect x="14" y="4" width="6" height="6" rx="1.5" />
+                <rect x="4" y="14" width="6" height="6" rx="1.5" />
+                <rect x="14" y="14" width="6" height="6" rx="1.5" />
+                <path d="M10 7h4M10 17h4M7 10v4M17 10v4" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Technology Interest</span>
+              <h3>Deep Learning</h3>
+              <p>Neural architectures applied to visual feature extraction and classification.</p>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal" data-category="interests">
+            <div class="skill-icon cyan" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Technology Interest</span>
+              <h3>Computer Vision</h3>
+              <p>Image analysis, facial monitoring concepts, and real-time visual detection.</p>
+            </div>
+          </article>
+
+          <article class="skill-card glass-card reveal" data-category="interests">
+            <div class="skill-icon emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="12" rx="2" />
+                <path stroke-linecap="round" d="M8 20h8M12 16v4" />
+              </svg>
+            </div>
+            <div class="skill-meta">
+              <span class="skill-category">Technology Interest</span>
+              <h3>Full Stack Development</h3>
+              <p>Designing responsive interfaces backed by clean application logic and databases.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECTS SECTION ==================== -->
+    <section id="projects" class="section charcoal-section section-observer" aria-labelledby="projectsHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="projectsHeading" class="section-title">AI <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">
+            Focused AI and computer vision projects built to explore practical real-world challenges.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- PROJECT 1: SKIN CANCER DETECTION USING AI -->
+          <article class="project-card glass-card reveal" data-project-id="skin-cancer">
+            <div class="project-media">
+              <img
+                src="assets/images/skin-cancer-ai.jpg"
+                alt="Conceptual medical AI illustration showing neural network scan lines over skin tissue layers for Skin Cancer Detection Using AI"
+                class="project-thumb"
+                loading="lazy"
+                width="640"
+                height="400"
+              />
+              <span class="project-index">01</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Skin Cancer Detection Using AI</h3>
+              <p class="project-desc">
+                An AI-powered project that uses deep learning and computer vision techniques to analyze
+                skin lesion images and assist in identifying potential skin cancer patterns.
+              </p>
+
+              <p class="project-note">
+                Research &amp; learning prototype — not clinically validated or medically certified.
+              </p>
+
+              <ul class="tech-badges" aria-label="Technologies used in Skin Cancer Detection Using AI">
+                <li>Python</li>
+                <li>Deep Learning</li>
+                <li>Computer Vision</li>
+                <li>Artificial Intelligence</li>
+              </ul>
+
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline project-detail-btn"
+                  data-project="skin-cancer"
+                >
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: DRIVER DROWSINESS DETECTION USING AI -->
+          <article class="project-card glass-card reveal" data-reveal-delay="120" data-project-id="driver-drowsiness">
+            <div class="project-media">
+              <img
+                src="assets/images/driver-drowsiness-ai.jpg"
+                alt="Conceptual computer vision HUD illustration showing facial landmark tracking for Driver Drowsiness Detection Using AI"
+                class="project-thumb"
+                loading="lazy"
+                width="640"
+                height="400"
+              />
+              <span class="project-index">02</span>
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-title">Driver Drowsiness Detection Using AI</h3>
+              <p class="project-desc">
+                An AI-based driver drowsiness detection system designed to monitor driver alertness and
+                identify signs of fatigue using computer vision techniques.
+              </p>
+
+              <p class="project-note">
+                Computer vision prototype focused on alertness monitoring &amp; fatigue pattern cues.
+              </p>
+
+              <ul class="tech-badges" aria-label="Technologies used in Driver Drowsiness Detection Using AI">
+                <li>Python</li>
+                <li>Artificial Intelligence</li>
+                <li>Computer Vision</li>
+                <li>Machine Learning</li>
+              </ul>
+
+              <div class="project-actions">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline project-detail-btn"
+                  data-project="driver-drowsiness"
+                >
+                  <span>Details</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EDUCATION SECTION ==================== -->
+    <section id="education" class="section section-observer" aria-labelledby="educationHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="educationHeading" class="section-title">Academic <span class="gradient-text">Education</span></h2>
+          <p class="section-subtitle">
+            Formal engineering foundation in Artificial Intelligence and Data Science.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-track" aria-hidden="true"></div>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-node" aria-hidden="true">
+              <span class="node-core"></span>
+              <span class="node-pulse"></span>
+            </div>
+
+            <div class="timeline-card glass-card">
+              <div class="timeline-card-top">
+                <span class="degree-pill">Undergraduate Engineering Degree</span>
+                <span class="cgpa-pill">CGPA: 7.52</span>
+              </div>
+
+              <h3 class="timeline-degree">Bachelor of Engineering (B.E.)</h3>
+              <p class="timeline-specialization">Artificial Intelligence and Data Science</p>
+
+              <div class="timeline-institution">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+                </svg>
+                <span>Government Engineering College Bidar</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <section id="contact" class="section charcoal-section section-observer" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 id="contactHeading" class="section-title">Let's <span class="gradient-text">Connect.</span></h2>
+          <p class="section-subtitle">
+            Open to internships, fresher Software Developer / Full Stack opportunities, and AI &amp; Data Science roles.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-details reveal">
+            <div class="glass-card contact-card">
+              <h3>Direct Contact Channels</h3>
+              <p class="contact-lead">
+                Reach out directly by phone or connect via LinkedIn and GitHub.
+              </p>
+
+              <ul class="contact-channel-list">
+                <li class="contact-channel-item">
+                  <div class="channel-icon emerald" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                  </div>
+                  <div class="channel-body">
+                    <span class="channel-label">Phone</span>
+                    <a href="tel:+917795398835" class="channel-value">+91 7795398835</a>
+                  </div>
+                  <button
+                    type="button"
+                    class="copy-chip"
+                    id="copyPhoneBtn"
+                    aria-label="Copy phone number +91 7795398835"
+                  >
+                    Copy
+                  </button>
+                </li>
+
+                <li class="contact-channel-item">
+                  <div class="channel-icon cyan" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                    </svg>
+                  </div>
+                  <div class="channel-body">
+                    <span class="channel-label">LinkedIn</span>
+                    <a
+                      href="https://www.linkedin.com/in/mohdtanveer7795"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="channel-value"
+                    >
+                      linkedin.com/in/mohdtanveer7795
+                    </a>
+                  </div>
+                </li>
+
+                <li class="contact-channel-item">
+                  <div class="channel-icon emerald" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                    </svg>
+                  </div>
+                  <div class="channel-body">
+                    <span class="channel-label">GitHub</span>
+                    <a
+                      href="https://github.com/mohdtanveer7708"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="channel-value"
+                    >
+                      github.com/mohdtanveer7708
+                    </a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="contact-form-wrap reveal" data-reveal-delay="120">
+            <form id="contactForm" class="glass-card contact-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                    aria-describedby="fullNameError"
+                  />
+                  <span class="error-msg" id="fullNameError" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="emailAddress">Email Address <span class="req" aria-hidden="true">*</span></label>
+                  <input
+                    type="email"
+                    id="emailAddress"
+                    name="emailAddress"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                    aria-describedby="emailAddressError"
+                  />
+                  <span class="error-msg" id="emailAddressError" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="subject">Subject <span class="req" aria-hidden="true">*</span></label>
+                <input
+                  type="text"
+                  id="subject"
+                  name="subject"
+                  placeholder="Internship / Job Opportunity / Collaboration"
+                  required
+                  aria-describedby="subjectError"
+                />
+                <span class="error-msg" id="subjectError" role="alert"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="5"
+                  placeholder="Write your message here..."
+                  required
+                  aria-describedby="messageError"
+                ></textarea>
+                <span class="error-msg" id="messageError" role="alert"></span>
+              </div>
+
+              <button type="submit" id="submitFormBtn" class="btn btn-primary btn-full magnetic-btn">
+                <span class="btn-label">Send Message</span>
+              </button>
+
+              <div id="formStatus" class="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; <span id="currentYear">2026</span> Mohd Tanveer. All rights reserved.</p>
+      <a href="tel:+917795398835" class="footer-phone">+91 7795398835</a>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DIALOG (Resume Placeholder & Project Details) ==================== -->
+  <div class="modal-backdrop" id="infoModalBackdrop" aria-hidden="true">
+    <div
+      class="modal-dialog glass-card"
+      id="infoModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      aria-describedby="modalBody"
+    >
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">Information</h3>
+        <button type="button" class="drawer-close-btn" id="modalCloseBtn" aria-label="Close dialog">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div class="modal-footer" id="modalFooter">
+        <button type="button" class="btn btn-sm btn-primary" id="modalAcknowledgeBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Back to Top Button -->
+  <button
+    type="button"
+    id="backToTop"
+    class="back-to-top"
+    aria-label="Back to top"
+    title="Back to top"
+  >
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
